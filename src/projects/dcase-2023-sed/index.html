@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCASE 2023, Ji Won Kim</title>
+  <meta name="description" content="First place in sound event detection without ensembling, and the Judges&#39; Award, at DCASE 2023. How the system worked, by its first author, Ji Won Kim.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DCASE 2023, Ji Won Kim">
+  <meta property="og:description" content="First place in sound event detection without ensembling, and the Judges&#39; Award, at DCASE 2023. How the system worked, by its first author, Ji Won Kim.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/dcase-2023-sed/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/dcase-2023-sed/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>DCASE 2023</h1>
+</div>
+<div class="notes">
+<p><a href="../../experience/index.html">GIST</a>, 2023</p>
+<p>First author</p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>Given ten seconds of household audio, name the sounds in it and mark when each one starts and stops. In this international challenge we came first of 15 teams without ensembling, second with it, and received the Judges’ Award.<sup><a aria-label="Note 1" href="#note-1">1</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> <a href="https://dcase.community/challenge2023/task-sound-event-detection-with-weak-labels-and-synthetic-soundscapes-results">Official results</a> for Task 4A, sound event detection with weak labels and synthetic soundscapes. DCASE stands for Detection and Classification of Acoustic Scenes and Events.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>I was first author, with Sang Won Son, Yoonah Song and Hong Kook Kim at GIST, and Il Hoon Song and Jeong Eun Lim at Hanwha Vision.<sup><a aria-label="Note 2" href="#note-2">2</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-2"><b>2</b> <a href="https://arxiv.org/abs/2306.06461">Technical report</a>. Workshop paper: <a href="https://dcase.community/documents/workshop2023/proceedings/DCASE2023Workshop_Kim_34.pdf">Label Filtering-Based Self-Learning for Sound Event Detection Using Frequency Dynamic Convolution with Large Kernel Attention</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>The Judges’ Award certificate, with the signatures blurred</figcaption>
+<div class="drawing"><img src="../../assets/dcase2023/dcase2023-judges-award.jpg" width="720" height="461" alt="Judges' Award certificate from the DCASE 2023 Challenge, naming the six authors and signed by the two challenge coordinators."></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>The task</h2>
+<p>There are ten kinds of indoor sound to find. Marking their start and stop times by hand is slow and subjective, so the task asks you to learn from synthetic recordings, clips with only rough labels, and clips with none. This is semi-supervised learning.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>What the system has to produce. An example, not a real recording.</figcaption>
+<div class="drawing"><div class="lanes" style="--span:10" role="img" aria-label="Ten seconds of sound with three classes. Speech from 0.6 to 3.1 and 6.8 to 9.2 seconds, dishes at 2.4 and 4.4 seconds, and a vacuum cleaner from 3.8 seconds to the end.">
+<ul>
+<li><b>Speech</b><span><i style="--from:0.6;--to:3.1"></i><i style="--from:6.8;--to:9.2"></i></span></li>
+<li><b>Dishes</b><span><i style="--from:2.4;--to:2.7"></i><i style="--from:4.4;--to:4.6"></i></span></li>
+<li><b>Vacuum cleaner</b><span><i style="--from:3.8;--to:10"></i></span></li>
+<li class="axis" aria-hidden="true"><b></b><span><em style="--at:0">0 s</em><em style="--at:5">5 s</em><em style="--at:10">10 s</em></span></li>
+</ul>
+</div></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>We had entered <a href="../../projects/dcase-2022-sed/index.html">the year before</a> and finished joint fourth, with a system that used no outside data. For 2023 I had two goals: rebuild the network, and make use of the very large AudioSet-2M dataset even though its YouTube audio sounds different from a recording made at home.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Where our 2022 model fell short</h2>
+<p>Two things about that model needed to change.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>Its convolutions treated the spectrogram like a picture, which assumes a pattern means the same thing wherever it appears. That is true of a photograph, where a dog on the left is still a dog on the right. It is not true of frequency. Shift a bark far enough up the spectrogram and it stops being a bark.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>It also averaged its attention, and household sounds vary too much in length for that. A dish clinks once. A vacuum cleaner can fill the whole clip.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>A kernel that knows its frequency</h2>
+<p>Large self-supervised models were heavy to run and struggled to converge on so little data, so we combined two published ideas into one block, FDY-LKA, and replaced the residual blocks with it. It starts with frequency dynamic convolution (FDY), where the kernel changes with the frequency band.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>Large kernel attention (LKA) follows, an idea from Visual Attention Networks. It combines depth-wise, dilated and point-wise convolutions to look across a much longer stretch of time. That helps with long sounds such as a vacuum cleaner, and with sounds that overlap.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>With no outside data at all, this took PSDS1, a score that rewards exact timing, from the baseline’s 0.359 to 0.471 on the validation set, a relative gain of 31%.<sup><a aria-label="Note 3" href="#note-3">3</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-3"><b>3</b> Both numbers are in the development dataset column of the <a href="https://dcase.community/challenge2023/task-sound-event-detection-with-weak-labels-and-synthetic-soundscapes-results">official results</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>We then added embeddings from BEATs, a pretrained audio model, just before the recurrent layers. BEATs works on patches and our network works on time frames, so the two had to be lined up. We tried interpolation and average pooling, and kept both to give the ensemble more variety.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Labels we made ourselves</h2>
+<p>Labels with start and stop times are slow to make by hand. Only 3,470 of the real clips had them. So we trained twice. The first stage used the challenge data and a mean teacher, where a model learns to agree with a running average of itself. Its models then labeled the rest of the data, and the second stage trained new models from scratch on everything.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<div class="wide"><table class="stages">
+<thead><tr><th>Clips</th><th>First training</th><th>Second training</th></tr></thead>
+<tbody>
+<tr><th scope="row">Strongly labeled <small>3,470 real, 10,000 synthetic</small></th><td data-when="First"><div>Sounds and times, as given</div></td><td data-when="Second"><div>Sounds and times, as given</div></td></tr>
+<tr><th scope="row">Weakly labeled <small>1,578</small></th><td data-when="First"><div>Sounds only, no times</div></td><td data-when="Second"><div class="ours">Times from our first model</div></td></tr>
+<tr><th scope="row">Unlabeled <small>14,412</small></th><td data-when="First"><div>No labels, used through a mean teacher</div></td><td data-when="Second"><div class="ours">Sounds and times from our first model</div></td></tr>
+<tr><th scope="row">AudioSet <small>outside data</small></th><td data-when="First"><div class="none">Not used</div></td><td data-when="Second"><div class="ours">Times from our first model, strictly filtered</div></td></tr>
+</tbody></table></div>
+
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>AudioSet got the strictest treatment, to keep false positives out. We took the clips whose own labels matched our ten classes. A frame kept its new label only if the model was more than 0.5 sure of that frame, more than 0.7 sure of the whole clip, and AudioSet’s own tag agreed.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>With average pooling, the second stage raised PSDS1 on the validation set from 0.525 to 0.546, and PSDS2 from 0.776 to 0.808.<sup><a aria-label="Note 4" href="#note-4">4</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-4"><b>4</b> Table 2 of the <a href="https://arxiv.org/abs/2306.06461">technical report</a>.</p>
+</div>
+</div>
+<div class="line part">
+<div>
+<h2>What the filter did to AudioSet</h2>
+<p>AudioSet’s own timed labels are lopsided. Across our ten classes there are 61,839 of them, and 54,640 are alarms. Only 226 are dogs. In the set we selected, alarms are down to 3,705 and dogs are up to 29,972.<sup><a aria-label="Note 5" href="#note-5">5</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-5"><b>5</b> Our own count. These numbers are not in the papers.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<div class="wide"><table class="classes">
+<thead><tr><th>Class</th><th>AudioSet’s timed labels</th><th>The set we selected</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alarm</th><td><div>54,640<i style="--n:54640"></i></div></td><td><div>3,705<i style="--n:3705"></i></div></td></tr>
+<tr><th scope="row">Blender</th><td><div>211<i style="--n:211"></i></div></td><td><div>1,009<i style="--n:1009"></i></div></td></tr>
+<tr><th scope="row">Cat</th><td><div>2,952<i style="--n:2952"></i></div></td><td><div>5,265<i style="--n:5265"></i></div></td></tr>
+<tr><th scope="row">Dishes</th><td><div>1,284<i style="--n:1284"></i></div></td><td><div>7,594<i style="--n:7594"></i></div></td></tr>
+<tr><th scope="row">Dog</th><td><div>226<i style="--n:226"></i></div></td><td><div>29,972<i style="--n:29972"></i></div></td></tr>
+<tr><th scope="row">Electric shaver</th><td><div>213<i style="--n:213"></i></div></td><td><div>529<i style="--n:529"></i></div></td></tr>
+<tr><th scope="row">Frying</th><td><div>322<i style="--n:322"></i></div></td><td><div>1,075<i style="--n:1075"></i></div></td></tr>
+<tr><th scope="row">Running water</th><td><div>161<i style="--n:161"></i></div></td><td><div>1,701<i style="--n:1701"></i></div></td></tr>
+<tr><th scope="row">Speech</th><td><div>1,053<i style="--n:1053"></i></div></td><td><div>33,075<i style="--n:33075"></i></div></td></tr>
+<tr><th scope="row">Vacuum cleaner</th><td><div>777<i style="--n:777"></i></div></td><td><div>1,234<i style="--n:1234"></i></div></td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td><div>61,839</div></td><td><div>85,159</div></td></tr></tfoot>
+</table></div>
+
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Scores</h2>
+<figure>
+<figcaption>The 15 teams without ensembling, and the two baselines<sup><a aria-label="Note 6" href="#note-6">6</a></sup></figcaption>
+<div class="drawing"><table class="bars tight" style="--max:1.7">
+<thead><tr><th>Team</th><th>Ranking score. The baseline is 1.00</th></tr></thead>
+<tbody>
+<tr class="mine"><th scope="row"><strong>GIST and Hanwha Vision</strong></th><td><div><strong>1.68</strong><i style="--n:1.68"></i></div></td></tr>
+<tr><th scope="row">Zhang_IOA</th><td><div>1.63<i style="--n:1.63"></i></div></td></tr>
+<tr><th scope="row">Wenxin_TJU</th><td><div>1.61<i style="--n:1.61"></i></div></td></tr>
+<tr><th scope="row">Xiao_FMSG</th><td><div>1.60<i style="--n:1.60"></i></div></td></tr>
+<tr><th scope="row">Guan_HIT</th><td><div>1.60<i style="--n:1.60"></i></div></td></tr>
+<tr><th scope="row">Chen_CHT</th><td><div>1.58<i style="--n:1.58"></i></div></td></tr>
+<tr><th scope="row">Li_USTC</th><td><div>1.56<i style="--n:1.56"></i></div></td></tr>
+<tr><th scope="row">Liu_NSYSU</th><td><div>1.55<i style="--n:1.55"></i></div></td></tr>
+<tr><th scope="row">Cheimariotis_DUTH</th><td><div>1.53<i style="--n:1.53"></i></div></td></tr>
+<tr class="reference"><th scope="row">Baseline with BEATs</th><td><div>1.52<i style="--n:1.52"></i></div></td></tr>
+<tr><th scope="row">Wang_XiaoRice</th><td><div>1.50<i style="--n:1.50"></i></div></td></tr>
+<tr><th scope="row">Lee_CAUET</th><td><div>1.28<i style="--n:1.28"></i></div></td></tr>
+<tr><th scope="row">Liu_SRCN</th><td><div>1.25<i style="--n:1.25"></i></div></td></tr>
+<tr><th scope="row">Barahona_AUDIAS</th><td><div>1.21<i style="--n:1.21"></i></div></td></tr>
+<tr><th scope="row">Wu_NCUT</th><td><div>1.15<i style="--n:1.15"></i></div></td></tr>
+<tr><th scope="row">Gan_NCUT</th><td><div>1.12<i style="--n:1.12"></i></div></td></tr>
+<tr class="reference"><th scope="row">Baseline</th><td><div>1.00<i style="--n:1.00"></i></div></td></tr>
+</tbody></table></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-6"><b>6</b> Team ranking without ensembling, in the <a href="https://dcase.community/challenge2023/task-sound-event-detection-with-weak-labels-and-synthetic-soundscapes-results">official results</a>. Teams go by their submission codes.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>These are the official numbers on the evaluation set. PSDS1 rewards getting the timing right. PSDS2 rewards not confusing one sound with another.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<table class="scores">
+<thead><tr><th>System</th><th>PSDS1</th><th>PSDS2</th></tr></thead>
+<tbody>
+<tr><th scope="row">Challenge baseline</th><td>0.327</td><td>0.538</td></tr>
+<tr><th scope="row">Challenge baseline with BEATs</th><td>0.510</td><td>0.798</td></tr>
+<tr><th scope="row">Ours, no outside data</th><td>0.459</td><td>0.701</td></tr>
+<tr><th scope="row">Ours with BEATs, first training</th><td>0.576</td><td>0.809</td></tr>
+<tr><th scope="row"><strong>Ours with BEATs, second training</strong></th><td><strong>0.591</strong></td><td><strong>0.831</strong></td></tr>
+<tr><th scope="row"><strong>Ours, 48 models together</strong></th><td><strong>0.611</strong></td><td><strong>0.846</strong></td></tr>
+</tbody></table>
+
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>PSDS1 for each class, our best single system against the baseline with BEATs<sup><a aria-label="Note 7" href="#note-7">7</a></sup></figcaption>
+<div class="drawing"><table class="gaps">
+<thead><tr><th>Class</th><th><i></i> Baseline</th><th><i class="mine"></i> Ours</th><th aria-hidden="true"></th></tr></thead>
+<tbody>
+<tr><th scope="row">Vacuum cleaner</th><td>0.864</td><td>0.882</td><td aria-hidden="true"><div style="--a:0.864;--b:0.882"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Blender</th><td>0.871</td><td>0.868</td><td aria-hidden="true"><div style="--a:0.871;--b:0.868"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Electric shaver</th><td>0.778</td><td>0.835</td><td aria-hidden="true"><div style="--a:0.778;--b:0.835"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Cat</th><td>0.771</td><td>0.823</td><td aria-hidden="true"><div style="--a:0.771;--b:0.823"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Speech</th><td>0.782</td><td>0.814</td><td aria-hidden="true"><div style="--a:0.782;--b:0.814"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Frying</th><td>0.773</td><td>0.811</td><td aria-hidden="true"><div style="--a:0.773;--b:0.811"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Alarm</th><td>0.662</td><td>0.740</td><td aria-hidden="true"><div style="--a:0.662;--b:0.74"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Running water</th><td>0.641</td><td>0.665</td><td aria-hidden="true"><div style="--a:0.641;--b:0.665"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Dog</th><td>0.495</td><td>0.608</td><td aria-hidden="true"><div style="--a:0.495;--b:0.608"><i></i><i class="mine"></i></div></td></tr>
+<tr><th scope="row">Dishes</th><td>0.286</td><td>0.395</td><td aria-hidden="true"><div style="--a:0.286;--b:0.395"><i></i><i class="mine"></i></div></td></tr>
+</tbody></table></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-7"><b>7</b> Class-wise results in the <a href="https://dcase.community/challenge2023/task-sound-event-detection-with-weak-labels-and-synthetic-soundscapes-results">official results</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>We gained most on dogs and dishes, the two hardest classes. Blenders were a tie.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>The team from GIST and Hanwha Vision, with the results on the screen<sup><a aria-label="Note 8" href="#note-8">8</a></sup></figcaption>
+<div class="drawing"><img src="../../assets/dcase2023/dcase2023-team.jpg" width="700" height="534" alt="Four people in a lab, fists raised, beside a screen with the DCASE 2023 results and two more people on a video call." loading="lazy"></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-8"><b>8</b> Photo: GIST, via <a href="https://m.boannews.com/html/detail.html?idx=119044">보안뉴스</a> and <a href="https://www.eurekalert.org/multimedia/989945">EurekAlert</a>, June 2023.</p>
+</div>
+</div>
+<div class="line part">
+<div>
+<h2>The Judges’ Award</h2>
+<p>The award goes to one team in each task, for the originality and quality of its work. We received it at the DCASE Workshop in Tampere, Finland, in September 2023.<sup><a aria-label="Note 9" href="#note-9">9</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-9"><b>9</b> <a href="https://dhnews.co.kr/news/view/1065571818400759">News story in 대학저널, in Korean</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>From left, Annamaria Mesaros, Sang Won Son, Ji Won Kim and Romain Serizel<sup><a aria-label="Note 10" href="#note-10">10</a></sup></figcaption>
+<div class="drawing"><img src="../../assets/dcase2023/dcase2023-award-ceremony.jpg" width="1080" height="720" alt="Four people side by side. The two in the middle hold the Judges' Award certificate." loading="lazy"></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-10"><b>10</b> Photo: GIST, via <a href="https://dhnews.co.kr/news/view/1065571818400759">대학저널</a>. Annamaria Mesaros and Romain Serizel are the challenge coordinators who signed the award.</p>
+</div>
+</div>
+<div class="line part">
+<div>
+<h2>Forty-eight models</h2>
+<p>The largest entry combined 48 versions of the system, from both stages, both ways of adding BEATs, and both the student and teacher models. Getting there took experiments with many random seeds, which kept eight A6000 and eight A100 GPUs busy.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>Sound event detection, semi-supervised learning, pseudo-labeling and label filtering, convolutional recurrent networks (CRNN), pretrained audio embeddings (BEATs), ensembles.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>

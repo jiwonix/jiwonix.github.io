@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | e }}{% if section %}, Ji Won Kim{% endif %}</title>
+  <meta name="description" content="{{ description | e }}">
+{%- if section == "404" %}
+  <meta name="robots" content="noindex">
+{%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title | e }}{% if section %}, Ji Won Kim{% endif %}">
+  <meta property="og:description" content="{{ description | e }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ url }}">
+  <link rel="icon" href="{{ root }}assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="{{ root }}css/main.css">
+</head>
+<body{% if layout %} class="{{ layout }}"{% endif %}>
+
+<header>
+  <a class="me" href="{{ root }}index.html"{% if not section %} aria-current="page"{% endif %}>Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="{{ root }}projects/index.html"{% if section == "projects" %} aria-current="true"{% endif %}>Work</a>
+    <a href="{{ root }}experience/index.html"{% if section == "experience" %} aria-current="true"{% endif %}>Experience</a>
+    <a href="{{ root }}resume/index.html"{% if section == "resume" %} aria-current="true"{% endif %}>Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+{{ content }}
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<div class="lanes noted" style="--span:12" role="img" aria-label="Four timelines of one request that needs three tool calls. With sequential calls, the answer can be read only at the very end. Running the calls concurrently brings that moment forward. Streaming does not finish sooner, but the answer can be read from its first words, after progress updates. In the last timeline one call reaches its time limit. This is an example of a failure with a fallback: the agent answers from the results it has.">
+<p>Sequential tool calls</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i style="--from:3;--to:7"></i></span></li>
+<li><b>Tool 3</b><span><i style="--from:7;--to:9"></i></span></li>
+<li><b>Answer</b><span><i class="held" style="--from:9;--to:12"></i></span><small>readable only at the end</small></li>
+</ul>
+<p>Concurrent tool calls</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i style="--from:0;--to:4"></i></span></li>
+<li><b>Tool 3</b><span><i style="--from:0;--to:2"></i></span></li>
+<li><b>Answer</b><span><i class="held" style="--from:4;--to:7"></i></span><small>readable only at the end</small></li>
+</ul>
+<p>Concurrent calls, streamed response</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i style="--from:0;--to:4"></i></span></li>
+<li><b>Tool 3</b><span><i style="--from:0;--to:2"></i></span></li>
+<li><b>Progress</b><span><i class="dark" style="--from:0.2;--to:0.5"></i><i class="dark" style="--from:1.6;--to:1.9"></i><i class="dark" style="--from:3;--to:3.3"></i></span><small>what it is checking</small></li>
+<li><b>Answer</b><span><i class="dark" style="--from:4;--to:7"></i></span><small>readable from the start</small></li>
+</ul>
+<p>One call reaches its time limit, in a case that has a fallback</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i class="wait" style="--from:0;--to:5"></i></span><small>time limit, no result</small></li>
+<li><b>Tool 3</b><span><i style="--from:0;--to:2"></i></span></li>
+<li><b>Progress</b><span><i class="dark" style="--from:0.2;--to:0.5"></i><i class="dark" style="--from:1.6;--to:1.9"></i><i class="dark" style="--from:3;--to:3.3"></i></span><small>what it is checking</small></li>
+<li><b>Answer</b><span><i class="dark" style="--from:5;--to:8"></i></span><small>from the results it has</small></li>
+</ul>
+</div>

@@ -1,0 +1,7 @@
+<ol class="flow join wide">
+<li><b>Agent run</b> A multi-turn interaction, with its model calls and tool calls. Run once, and recorded</li>
+<li><b>Trace</b> The record of the run: observed actions, their results, and what the person was shown</li>
+<li class="mine"><b>Task definitions</b> Kept apart from the trace. Where a task starts, what it must include, what counts as reaching the goal</li>
+<li class="mine"><b>Offline evaluator</b> Checks saved traces against the definitions, in batches. A changed rule means checking again, not calling the model again</li>
+<li class="mine"><b>Report</b> For each task: goal reached, goal not reached, or not enough evidence to tell <span>For each run: latency, tokens and cost</span></li>
+</ol>

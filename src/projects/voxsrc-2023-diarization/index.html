@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxSRC 2023, Ji Won Kim</title>
+  <meta name="description" content="Fourth place in speaker diarization at VoxSRC 2023, with a 4.88% error rate, by combining ResNet293 and MFA-Conformer. Ji Won Kim was a co-author.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VoxSRC 2023, Ji Won Kim">
+  <meta property="og:description" content="Fourth place in speaker diarization at VoxSRC 2023, with a 4.88% error rate, by combining ResNet293 and MFA-Conformer. Ji Won Kim was a co-author.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/voxsrc-2023-diarization/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/voxsrc-2023-diarization/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>VoxSRC 2023</h1>
+</div>
+<div class="notes">
+<p><a href="../../experience/index.html">GIST</a>, 2023</p>
+<p>Co-author</p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>Speaker diarization means working out who spoke when. Our system came fourth in Track 4 of the 2023 VoxCeleb Speaker Recognition Challenge (VoxSRC), with a diarization error rate (DER) of 4.88% on the test set.<sup><a aria-label="Note 1" href="#note-1">1</a></sup> It builds on <a href="../../projects/voxsrc-2022-diarization/index.html">our 2022 system</a>.</p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> By Dongkeon Park, <strong>Ji Won Kim</strong>, Kang Ryeol Kim, Do Hyun Lee and Hong Kook Kim. <a href="https://arxiv.org/abs/2308.07788">Paper</a>. All numbers on this page come from it.</p>
+</div>
+</div>
+<div class="line part">
+<div>
+<h2>Finding speech, and overlapping speech</h2>
+<p>To find where anyone is talking, we averaged the predictions of two models, ResNet+LSTM and SincNet+LSTM.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>To find where people talk over each other, we trained one ResNet+LSTM model on speech, overlap and speaker changes together. Overlap is rare in the data, so we weighted the binary cross-entropy loss to make up for it. We tuned the model for precision, with a very low beta in the F-beta score.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Two ways to recognize a voice</h2>
+<p>Many systems rely on a single network to tell voices apart. We used two very different ones that complement each other.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<ul>
+<li><strong>MFA-Conformer</strong> looks at several time scales and is good at global context. We tried three combinations of segment and hop length, and a 2.0-second segment with a 1.0-second hop worked best.</li>
+<li><strong>ResNet293</strong> is a large convolutional network from Wespeaker. We ran it at a finer step, with segments of 1.5 seconds and a hop of 0.25 seconds.</li>
+</ul>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>On our validation set, VAL46, ResNet293 alone reached a DER of 3.65%, slightly better than the best MFA-Conformer at 3.83%.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Grouping the voices</h2>
+<p>We reduced the embeddings to 128 dimensions with LDA, and scored them with two PLDA models blended together, one trained on VoxCeleb and one on VoxConverse. Agglomerative hierarchical clustering (AHC) grouped them into speakers, and a variational Bayesian HMM (VB-HMM) then corrected the boundaries.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Combining everything</h2>
+<p>Finally we merged the output of ResNet293 and the three versions of MFA-Conformer with DOVER-Lap. That brought the DER down to 3.50% on VAL46, and to 4.88% on the challenge test set.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>The merged system beat each one alone. Lower is better.</figcaption>
+<div class="drawing"><table class="bars" style="--max:6">
+<thead><tr><th>System</th><th>DER on VAL46, %</th></tr></thead>
+<tbody>
+<tr><th scope="row">MFA-Conformer, 1.0 s</th><td><div>3.98<i style="--n:3.98"></i></div></td></tr>
+<tr><th scope="row">MFA-Conformer, 2.0 s</th><td><div>3.83<i style="--n:3.83"></i></div></td></tr>
+<tr><th scope="row">MFA-Conformer, 3.0 s</th><td><div>4.11<i style="--n:4.11"></i></div></td></tr>
+<tr><th scope="row">ResNet293, 1.5 s</th><td><div>3.65<i style="--n:3.65"></i></div></td></tr>
+<tr class="mine"><th scope="row"><strong>All four merged</strong></th><td><div><strong>3.50</strong><i style="--n:3.5"></i></div></td></tr>
+</tbody></table></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>One year of progress, both on the 2023 test set</figcaption>
+<div class="drawing"><table class="bars" style="--max:6">
+<thead><tr><th>System</th><th>DER on the 2023 test set, %</th></tr></thead>
+<tbody>
+<tr><th scope="row">Our 2022 system</th><td><div>5.67<i style="--n:5.67"></i></div></td></tr>
+<tr class="mine"><th scope="row"><strong>Our 2023 system</strong></th><td><div><strong>4.88</strong><i style="--n:4.88"></i></div></td></tr>
+</tbody></table></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>Speaker diarization, ResNet and Conformer embeddings, voice activity and overlap detection, PLDA clustering, DOVER-Lap ensembles.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>
