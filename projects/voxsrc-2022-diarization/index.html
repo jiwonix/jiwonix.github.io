@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxSRC 2022, Ji Won Kim</title>
+  <meta name="description" content="Third place in speaker diarization at VoxSRC 2022, with an error rate of 5.12%, using multi-scale speaker embeddings. Ji Won Kim was a co-author.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VoxSRC 2022, Ji Won Kim">
+  <meta property="og:description" content="Third place in speaker diarization at VoxSRC 2022, with an error rate of 5.12%, using multi-scale speaker embeddings. Ji Won Kim was a co-author.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/voxsrc-2022-diarization/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/voxsrc-2022-diarization/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>VoxSRC 2022</h1>
+</div>
+<div class="notes">
+<p><a href="../../experience/gist/index.html">GIST</a>, 2022</p>
+<p>Co-author</p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>Speaker diarization means working out who spoke when. In the 2022 VoxCeleb Speaker Recognition Challenge (VoxSRC), our team, GIST-AiTeR, came third in Track 4, open speaker diarization, with a diarization error rate (DER) of 5.12% on the test set.<sup><a aria-label="Note 1" href="#note-1">1</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> By Dongkeon Park, Yechan Yu, Kyeong Wan Park, <strong>Ji Won Kim</strong> and Hong Kook Kim. <a href="https://arxiv.org/abs/2209.10357">Paper</a>, <a href="https://www.aitimes.kr/news/articleView.html?idxno=26101">news story in 인공지능신문, in Korean</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>From left, Ji Won Kim, Yechan Yu, Dongkeon Park and Kyeong Wan Park<sup><a aria-label="Note 2" href="#note-2">2</a></sup></figcaption>
+<div class="drawing"><img src="../../assets/voxsrc2022/voxsrc2022-team.jpg" width="799" height="497" alt="Four people in masks giving a thumbs up in front of a screen that shows the challenge leaderboard."></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-2"><b>2</b> Photo: GIST, via <a href="https://www.aitimes.kr/news/articleView.html?idxno=26101">인공지능신문</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>The answer a system has to give. Hatching marks people talking over each other. An example, not a real recording.</figcaption>
+<div class="drawing"><div class="lanes" style="--span:20" role="img" aria-label="Twenty seconds of conversation between three speakers. They take turns, and twice two of them talk at the same time.">
+<ul>
+<li><b>Speaker 1</b><span><i style="--from:0;--to:5"></i><i class="hatch" style="--from:5;--to:6"></i><i style="--from:13.5;--to:15"></i><i class="hatch" style="--from:15;--to:16.5"></i></span></li>
+<li><b>Speaker 2</b><span><i class="hatch" style="--from:5;--to:6"></i><i style="--from:6;--to:10.5"></i><i style="--from:17.5;--to:20"></i></span></li>
+<li><b>Speaker 3</b><span><i style="--from:11;--to:13"></i><i class="hatch" style="--from:15;--to:16.5"></i><i style="--from:16.5;--to:17.2"></i></span></li>
+<li class="axis" aria-hidden="true"><b></b><span><em style="--at:0">0 s</em><em style="--at:10">10 s</em><em style="--at:20">20 s</em></span></li>
+</ul>
+</div></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>We presented the system at the VoxSRC workshop in September 2022.<sup><a aria-label="Note 3" href="#note-3">3</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-3"><b>3</b> Our <a href="https://mm.kaist.ac.kr/datasets/voxceleb/voxsrc/data_workshop_2022/slides/gist_slides.pdf">slides</a> and <a href="https://mm.kaist.ac.kr/datasets/voxceleb/voxsrc/interspeech2022.html#aiter_talk">talk</a>.</p>
+</div>
+</div>
+<div class="line part">
+<div>
+<h2>Cleaning up the sound</h2>
+<p>We used FullSubNet, a speech enhancement model that joins a full-band and a sub-band view of the audio. One of our four systems ran on the enhanced sound and the other three on the original. Some recordings came out better with it, so the mix helped.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Finding speech, and overlapping speech</h2>
+<p>For voice activity detection (VAD) we compared ResNet+LSTM, SincNet+LSTM, and the two combined. The combination was the most accurate at finding speech. SincNet+LSTM alone gave the lowest error in the full system, so that is the one we used.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>For overlapped speech we did the opposite, and averaged the frame-by-frame predictions of both kinds of model. That gave the highest precision.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Telling voices apart</h2>
+<p>An MFA-Conformer, trained on VoxCeleb 1 and 2 with SpecAugment, turned each stretch of speech into a speaker embedding. We extracted embeddings from segments of one, two and three seconds, to catch both short bursts of speech and longer, steadier stretches.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Grouping them</h2>
+<p>We reduced the embeddings to 128 dimensions with linear discriminant analysis (LDA) and compared them with probabilistic LDA (PLDA).</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>Agglomerative hierarchical clustering (AHC) made the first groups, with a threshold set for each recording by a two-component Gaussian mixture model. A variational Bayesian HMM (VB-HMM) then refined the boundaries between speakers and settled how many there were.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>Dongkeon Park presenting this step at Interspeech 2022<sup><a aria-label="Note 4" href="#note-4">4</a></sup></figcaption>
+<div class="drawing"><img src="../../assets/voxsrc2022/voxsrc2022-talk.jpg" width="832" height="608" alt="A speaker at an Interspeech 2022 lectern, beside a slide titled Scoring + Clustering." loading="lazy"></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-4"><b>4</b> Photo: GIST, via <a href="https://www.aitimes.kr/news/articleView.html?idxno=26101">인공지능신문</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>The entry merged all four systems with DOVER-Lap.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>The merged system beat each one alone. Lower is better.<sup><a aria-label="Note 5" href="#note-5">5</a></sup></figcaption>
+<div class="drawing"><table class="bars" style="--max:5">
+<thead><tr><th>System</th><th>DER on the validation set, %</th></tr></thead>
+<tbody>
+<tr><th scope="row">Segments of 1 s</th><td><div>4.41<i style="--n:4.41"></i></div></td></tr>
+<tr><th scope="row">Segments of 2 s</th><td><div>3.97<i style="--n:3.97"></i></div></td></tr>
+<tr><th scope="row">Segments of 3 s</th><td><div>4.02<i style="--n:4.02"></i></div></td></tr>
+<tr><th scope="row">Segments of 2 s, enhanced</th><td><div>4.14<i style="--n:4.14"></i></div></td></tr>
+<tr><th scope="row">The first three merged</th><td><div>3.66<i style="--n:3.66"></i></div></td></tr>
+<tr class="mine"><th scope="row"><strong>All four merged</strong></th><td><div><strong>3.56</strong><i style="--n:3.56"></i></div></td></tr>
+</tbody></table></div>
+</figure>
+</div>
+<div class="notes">
+<p id="note-5"><b>5</b> Table 3 of the <a href="https://arxiv.org/abs/2209.10357">paper</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p><a href="../../projects/voxsrc-2023-diarization/index.html">The next year’s system</a> built on this one.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>Speaker diarization, speech enhancement, voice activity detection, multi-scale embeddings, PLDA clustering, overlapped speech detection.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>

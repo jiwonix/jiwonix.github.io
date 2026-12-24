@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-device audio classification for CCTV, Ji Won Kim</title>
+  <meta name="description" content="Real-time abnormal sound detection that runs on a security camera, with about 30 ms inference latency. Ji Won Kim led the team from data curation to C++.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="On-device audio classification for CCTV, Ji Won Kim">
+  <meta property="og:description" content="Real-time abnormal sound detection that runs on a security camera, with about 30 ms inference latency. Ji Won Kim led the team from data curation to C++.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/cctv-ondevice-audio-classification/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/cctv-ondevice-audio-classification/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>On-device audio classification for CCTV</h1>
+</div>
+<div class="notes">
+<p><a href="../../experience/gist/index.html">GIST</a>, 2023 to 2024</p>
+<p>Team lead</p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>A system that runs on the security camera itself and detects abnormal sounds in real time, with an inference latency of about 30 milliseconds. It was deployed to production CCTV hardware. I led the team through data curation, model optimization, the port to C++ and validation.<sup><a aria-label="Note 1" href="#note-1">1</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> No public source. It was an industrial project.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>Every step runs on the camera, in C++. Green marks what my team built.</figcaption>
+<div class="drawing"><ol class="flow wide">
+<li><b>Sound</b> Picked up at the camera</li>
+<li class="mine"><b>Preprocessing</b> Prepares it for the model</li>
+<li class="mine"><b>Small model</b> About 30 ms per inference</li>
+<li class="mine"><b>Postprocessing</b> Turns its output into a decision</li>
+<li><b>Abnormal sound</b> Detected in real time</li>
+</ol></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Data</h2>
+<p>We curated recordings to cover abnormal sounds and background noise, and used augmentation to make the model more robust.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>A model small enough</h2>
+<p>A camera has little computing power to spare. We used knowledge distillation, where a small model learns from a larger one, to get a lightweight model that fits on the device.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>In C++</h2>
+<p>We ported the whole path to a C++ runtime: preprocessing the sound, running the model, and postprocessing its output.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Validation</h2>
+<p>We measured latency and quality in internal QA and in field tests. It performed well in both, and then went into production.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>Edge AI, audio classification, knowledge distillation, C++ signal processing, real-time optimization.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>

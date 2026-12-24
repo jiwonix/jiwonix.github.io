@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping assistant, Ji Won Kim</title>
+  <meta name="description" content="A multi-agent assistant on samsung.com, launched in March 2026. Ji Won Kim built orchestrator features, retrieval and evaluation, and led prompt engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shopping assistant, Ji Won Kim">
+  <meta property="og:description" content="A multi-agent assistant on samsung.com, launched in March 2026. Ji Won Kim built orchestrator features, retrieval and evaluation, and led prompt engineering.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/shopping-assistant/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/shopping-assistant/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>Shopping assistant</h1>
+</div>
+<div class="notes">
+<p>Samsung Electronics, 2025 to 2026</p>
+<p>Orchestrator, retrieval, evaluation</p>
+<p>Led system prompt engineering</p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>A multi-agent assistant on samsung.com, launched in March 2026 with my work in production.<sup><a aria-label="Note 1" href="#note-1">1</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> No public source for my part in it. Described in general terms, without the company’s code, data or numbers. This is <a href="../../experience/samsung-electronics-ax/index.html">my work at Samsung Electronics</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>Our team built it around an orchestrator, which passes each question to the right agent.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>How a question becomes an answer, simplified. Green marks where I worked.</figcaption>
+<div class="drawing"><ol class="flow wide">
+<li><b>Question</b> A shopper asks in the chat</li>
+<li class="mine"><b>Orchestrator</b> System prompts send it to the right agent, behind safety measures</li>
+<li><b>Agent</b> Works on the questions meant for it</li>
+<li class="mine"><b>Search</b> Finds products. I trained rerankers to put them in order</li>
+<li class="mine"><b>Answer</b> Grounded in what the search returned</li>
+</ol></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Orchestration and prompts</h2>
+<p>I built features and safety measures in the orchestrator, and applied framework updates to the multi-agent system.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>I also led the system prompt engineering, designing and tuning prompts so that each question reaches the right agent and the answers stay consistent. That included tuning them for messages with two intents.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Answers from search</h2>
+<p>I built the product answers that are grounded in search results.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>A reranker puts what the search returns in order. I trained alternatives to using a large language model (LLM) as the reranker, including an open reranker model and encoder-based models. I used the LLM reranker’s output as pseudo-labels: its results stood in for labels made by people.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>I measured two things: how often the trained models gave the same result as the LLM reranker, and how much response time they saved.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Speed and load</h2>
+<p>I wrote trace analysis tools that measure response latency and token use.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>I ran load tests on single components and on the full system, under several traffic profiles. I also analyzed logs from user tests to diagnose orchestration issues.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Evaluation</h2>
+<p>I built a proof of concept of the end-to-end evaluation pipeline. I defined the metrics and scenario-based test cases, built the pipeline that runs them from start to finish, and made a Streamlit dashboard for reviewing the results.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>The evaluation loop, from test case to better prompt. Green marks where I worked.</figcaption>
+<div class="drawing"><ol class="flow wide">
+<li class="mine"><b>Test cases</b> Scenarios, with metrics to score them</li>
+<li class="mine"><b>Pipeline</b> Runs every case from start to finish</li>
+<li class="mine"><b>Dashboard</b> Results to review, in Streamlit</li>
+<li class="mine"><b>Prompts</b> Tuned with what the evaluators found</li>
+</ol></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>Other engineers built the production version. I reviewed test cases with the dedicated evaluators and used their feedback to tune the prompts.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>What was hard</h2>
+<ul>
+<li>Balancing answer quality and latency when several agents work together. Model calls in a row add up, and a faster reranker is only worth it if its answers stay right.</li>
+<li>Keeping behavior consistent across a conversation of many turns.</li>
+<li>Covering more behavior with tests without making them too costly to maintain.</li>
+<li>Turning what users expect from a good answer into criteria a test can repeat.</li>
+</ul>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>Python, Streamlit, multi-agent orchestration, system prompt engineering, retrieval, reranker training with pseudo-labels, LLM evaluation, load testing, trace analysis.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>

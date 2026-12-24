@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Judge model, Ji Won Kim</title>
+  <meta name="description" content="A judge model trained with GRPO to grade answers in Korean, and compared with human ratings, by Ji Won Kim.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Judge model, Ji Won Kim">
+  <meta property="og:description" content="A judge model trained with GRPO to grade answers in Korean, and compared with human ratings, by Ji Won Kim.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/rl-judge-model/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/rl-judge-model/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>Judge model</h1>
+</div>
+<div class="notes">
+<p>Samsung Research, 2024 to 2025</p>
+<p>Data, training and validation</p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>A model that grades the answers of other language models, trained with reinforcement learning. I extended the data, trained the model, and measured how well it agrees with people.<sup><a aria-label="Note 1" href="#note-1">1</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> No public source. Described in general terms, without the company’s code, data or numbers. This was part of <a href="../../experience/samsung-research-ai-productivity/index.html">my work at Samsung Research</a>, where I also worked on <a href="../../projects/truebench/index.html">TRUEBench</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>From Korean data to a judge that is checked against people. Green marks where I worked.</figcaption>
+<div class="drawing"><ol class="flow wide">
+<li class="mine"><b>Data</b> Korean sets derived from RewardBench, extended to more types of task</li>
+<li class="mine"><b>Training</b> An open language model, with GRPO</li>
+<li><b>Judge</b> Scores the answers of other models</li>
+<li class="mine"><b>Check</b> Its scores against human ratings</li>
+</ol></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Data and training</h2>
+<p>I extended Korean datasets derived from RewardBench, a benchmark for reward models, to cover more types of task. On those I trained the judge, starting from an open language model. I used GRPO (group relative policy optimization), a reinforcement learning method, so that its judging takes preferences into account.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Checking it against people</h2>
+<p>I ran correlation studies between human ratings and the judge’s scores. I also compared it with a baseline judge, and tested how it holds up across prompt styles and subject areas. I leave the results out here.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>In use</h2>
+<p>We added the judge’s scores to our evaluation workflows. That made routine evaluation more consistent, and cut the manual review in repeated quality checks.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>LLM evaluation, reward modeling and judge models, reinforcement learning (GRPO), open language models, Korean evaluation datasets.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>

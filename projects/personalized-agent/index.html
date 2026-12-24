@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personalized agent, Ji Won Kim</title>
+  <meta name="description" content="An AI agent that adapts to each customer, in development. Ji Won Kim built its runtime, MCP tools and trace-based evaluation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Personalized agent, Ji Won Kim">
+  <meta property="og:description" content="An AI agent that adapts to each customer, in development. Ji Won Kim built its runtime, MCP tools and trace-based evaluation.">
+  <meta property="og:url" content="https://jiwonix.github.io/projects/personalized-agent/">
+  <meta property="og:image" content="https://jiwonix.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build AI agents. A name tag reads: Ji Won Kim, AI Software Engineer, Samsung Electronics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiwonix.github.io/projects/personalized-agent/">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<header>
+  <a class="me" href="../../index.html">Ji Won Kim</a>
+  <nav aria-label="Main">
+    <a href="../../projects/index.html" aria-current="true">Work</a>
+    <a href="../../experience/index.html">Experience</a>
+    <a href="../../resume/index.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="line">
+<div>
+<h1>Personalized agent</h1>
+</div>
+<div class="notes">
+<p>Samsung Electronics, 2026 to now</p>
+<p>In development</p>
+<p>Agent runtime, tools and evaluation</p>
+<p>Separate from the <a href="../../projects/shopping-assistant/index.html">shopping assistant</a></p>
+</div>
+</div>
+<div class="line first">
+<div>
+<p>Our team is building an AI agent that adapts to each customer. It is in development, so this page is about the engineering, not the product.<sup><a aria-label="Note 1" href="#note-1">1</a></sup></p>
+</div>
+<div class="notes">
+<p id="note-1"><b>1</b> No public source. Described in general terms, without the company’s code, data or numbers. See <a href="../../experience/samsung-electronics-ax/index.html">my work at Samsung Electronics</a>.</p>
+</div>
+</div>
+<div class="line">
+<div>
+<p>My main contributions so far are to the LLM agent’s runtime, its tool integration, and the evaluation of multi-turn agent workflows.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Agent runtime</h2>
+<p>An agent answers by calling tools, such as search. While it does, the person waits.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>I implemented concurrent tool execution and response streaming to reduce that wait. Tool calls that don’t depend on each other run at the same time, and the answer can be read as it is written. Before it starts, progress updates make the ongoing work visible.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>One request with three tool calls, and what each change does to the wait. A hatched answer can be read only when it is complete, a solid one as it is written. An illustration, not measurements.</figcaption>
+<div class="drawing"><div class="lanes noted" style="--span:12" role="img" aria-label="Four timelines of one request that needs three tool calls. With sequential calls, the answer can be read only at the very end. Running the calls concurrently brings that moment forward. Streaming does not finish sooner, but the answer can be read from its first words, after progress updates. In the last timeline one call reaches its time limit. This is an example of a failure with a fallback: the agent answers from the results it has.">
+<p>Sequential tool calls</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i style="--from:3;--to:7"></i></span></li>
+<li><b>Tool 3</b><span><i style="--from:7;--to:9"></i></span></li>
+<li><b>Answer</b><span><i class="held" style="--from:9;--to:12"></i></span><small>readable only at the end</small></li>
+</ul>
+<p>Concurrent tool calls</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i style="--from:0;--to:4"></i></span></li>
+<li><b>Tool 3</b><span><i style="--from:0;--to:2"></i></span></li>
+<li><b>Answer</b><span><i class="held" style="--from:4;--to:7"></i></span><small>readable only at the end</small></li>
+</ul>
+<p>Concurrent calls, streamed response</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i style="--from:0;--to:4"></i></span></li>
+<li><b>Tool 3</b><span><i style="--from:0;--to:2"></i></span></li>
+<li><b>Progress</b><span><i class="dark" style="--from:0.2;--to:0.5"></i><i class="dark" style="--from:1.6;--to:1.9"></i><i class="dark" style="--from:3;--to:3.3"></i></span><small>what it is checking</small></li>
+<li><b>Answer</b><span><i class="dark" style="--from:4;--to:7"></i></span><small>readable from the start</small></li>
+</ul>
+<p>One call reaches its time limit, in a case that has a fallback</p>
+<ul>
+<li><b>Tool 1</b><span><i style="--from:0;--to:3"></i></span></li>
+<li><b>Tool 2</b><span><i class="wait" style="--from:0;--to:5"></i></span><small>time limit, no result</small></li>
+<li><b>Tool 3</b><span><i style="--from:0;--to:2"></i></span></li>
+<li><b>Progress</b><span><i class="dark" style="--from:0.2;--to:0.5"></i><i class="dark" style="--from:1.6;--to:1.9"></i><i class="dark" style="--from:3;--to:3.3"></i></span><small>what it is checking</small></li>
+<li><b>Answer</b><span><i class="dark" style="--from:5;--to:8"></i></span><small>from the results it has</small></li>
+</ul>
+</div></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>I also built the controls for calls that go wrong: time limits on calls to external services, cancellation handling, and recovery from interrupted requests. Particular calls and kinds of failure have a fallback, so the agent can continue with the information it has. Not every failure can be recovered from.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Tool integration with MCP</h2>
+<p>I built tool servers for the agent to call. I then migrated the existing integrations between the agent and its tools to the Model Context Protocol (MCP), an open standard for how an agent discovers tools and calls them.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>The migration covered both sides: tool contracts defined for MCP, MCP support in the tool server, an MCP client in the agent, and the existing call paths moved over. I validated it with end-to-end interoperability tests, in which a standard MCP client discovers the tools and calls them.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Trace-based evaluation</h2>
+<p>A conversation can sound helpful and still end before the user reaches their goal.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>I built a trace-based evaluation framework for multi-turn agents. A trace is the record of a run: the actions that were observed, their results, and what the person was shown. The evaluator reads recorded conversations and decides whether each task reached its intended outcome.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>What counts as success is kept apart from the recordings. Each scenario has a task definition: where the task starts, what it must include, and what counts as reaching the goal. Because of that split, evaluation runs offline. When a rule changes, a batch of saved sessions is checked again without calling the model again.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<figure>
+<figcaption>How a recorded session is checked, simplified. Green marks where I worked.</figcaption>
+<div class="drawing"><ol class="flow join wide">
+<li><b>Agent run</b> A multi-turn interaction, with its model calls and tool calls. Run once, and recorded</li>
+<li><b>Trace</b> The record of the run: observed actions, their results, and what the person was shown</li>
+<li class="mine"><b>Task definitions</b> Kept apart from the trace. Where a task starts, what it must include, what counts as reaching the goal</li>
+<li class="mine"><b>Offline evaluator</b> Checks saved traces against the definitions, in batches. A changed rule means checking again, not calling the model again</li>
+<li class="mine"><b>Report</b> For each task: goal reached, goal not reached, or not enough evidence to tell <span>For each run: latency, tokens and cost</span></li>
+</ol></div>
+</figure>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>An incomplete record is not a failed task. I kept sessions with too little recorded separate from sessions where the evidence showed that a step never happened, so missing evidence would not count against the agent.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Observability</h2>
+<p>Evaluation tells us whether the task was done, not what it cost or how long the person waited. I instrumented the agent’s workflows to record model calls, token use, inference cost and latency, and the evaluation report adds them up for each run.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>For latency, I measured time to first token, time to first output and time to the first text of the answer as three separate numbers. A progress update arrives early, and it is not the answer.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line">
+<div>
+<p>For cost, I kept unknown apart from zero. Incomplete usage or pricing data makes a cost unknown, not free, so totals are not understated. A call that never ran is a different case again.</p>
+</div>
+<div class="notes"></div>
+</div>
+<div class="line part">
+<div>
+<h2>Stack</h2>
+<p>LLM agents, concurrent tool calling, response streaming, the Model Context Protocol (MCP), retrieval-augmented generation (RAG), semantic search, vision-language models, trace-based and offline evaluation of task completion, latency instrumentation, token and cost accounting.</p>
+</div>
+<div class="notes"></div>
+</div>
+</main>
+
+<footer id="contact">
+  <a href="mailto:top9076p@gmail.com">top9076p@gmail.com</a>
+  <a href="https://www.linkedin.com/in/jiwon-kim-04839b229/">LinkedIn</a>
+  <a href="https://scholar.google.co.kr/citations?user=gioqkC8AAAAJ">Google Scholar</a>
+  <a href="https://github.com/jiwonix">GitHub</a>
+  <p>This is my personal site. It does not speak for Samsung Electronics.</p>
+</footer>
+</body>
+</html>
