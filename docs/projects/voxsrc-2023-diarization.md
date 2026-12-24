@@ -4,7 +4,7 @@ description: "Fourth place in speaker diarization at VoxSRC 2023, with a 4.88% e
 ---
 
 # VoxSRC 2023
-^ [GIST](../experience/index.md), 2023
+^ [GIST](../experience/gist.md), 2023
 ^ Co-author
 
 Speaker diarization means working out who spoke when. Our system came fourth in Track 4 of the 2023 VoxCeleb Speaker Recognition Challenge (VoxSRC), with a diarization error rate (DER) of 4.88% on the test set.[^paper] It builds on [our 2022 system](voxsrc-2022-diarization.md).

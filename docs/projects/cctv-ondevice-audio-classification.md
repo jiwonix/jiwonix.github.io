@@ -4,7 +4,7 @@ description: "Real-time abnormal sound detection that runs on a security camera,
 ---
 
 # On-device audio classification for CCTV
-^ [GIST](../experience/index.md), 2023 to 2024
+^ [GIST](../experience/gist.md), 2023 to 2024
 ^ Team lead
 
 A system that runs on the security camera itself and detects abnormal sounds in real time, with an inference latency of about 30 milliseconds. It was deployed to production CCTV hardware. I led the team through data curation, model optimization, the port to C++ and validation.[^none]

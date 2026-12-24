@@ -4,7 +4,7 @@ description: "First place in sound event detection without ensembling, and the J
 ---
 
 # DCASE 2023
-^ [GIST](../experience/index.md), 2023
+^ [GIST](../experience/gist.md), 2023
 ^ First author
 
 Given ten seconds of household audio, name the sounds in it and mark when each one starts and stops. In this international challenge we came first of 15 teams without ensembling, second with it, and received the Judges' Award.[^results]

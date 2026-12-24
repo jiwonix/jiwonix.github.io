@@ -52,7 +52,7 @@ AI Software Engineer
 
 ^ !figure thumbs/truebench [TRUEBench](../projects/truebench.md), Findings of EMNLP 2025
 
-## GIST, master's in Artificial Intelligence
+## [GIST, master's in Artificial Intelligence](gist.md)
 ^ **2022**
 ^ January 2022 to February 2024
 ^ Gwangju Institute of Science and Technology
@@ -67,17 +67,13 @@ I worked on sound event detection, speaker diarization and semi-supervised learn
 ^ !figure thumbs/dcase2023 [DCASE 2023](../projects/dcase-2023-sed.md), first of 15 teams without ensembling
 ^ !figure thumbs/cctv [CCTV](../projects/cctv-ondevice-audio-classification.md), team lead
 
-## Teaching
-^ **2021**
-
-Teaching assistant for two courses, Introduction to Basic Artificial Intelligence and Introduction to Creative Design.
-
 ## Chungnam National University, bachelor's in Information and Communications Engineering
 ^ **2016**
 ^ March 2016 to February 2022
 
 GPA 4.26 out of 4.5, second of 70 students.
 
+- Teaching assistant for two courses, Introduction to Basic Artificial Intelligence and Introduction to Creative Design, 2021.
 - National Science and Technology Scholarship, full tuition, from the Ministry of Science and ICT, 2020.
 - Vice president of PLACE, the programming study club, in 2017, and member of FLAMES, a band club.
 - Work-study student in the department office, 2017.

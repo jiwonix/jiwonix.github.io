@@ -4,7 +4,7 @@ description: "Joint fourth place in sound event detection at DCASE 2022, and joi
 ---
 
 # DCASE 2022
-^ [GIST](../experience/index.md), 2022
+^ [GIST](../experience/gist.md), 2022
 ^ First author
 
 Name the sounds in a ten-second recording from a home, and mark when each one starts and stops. In Task 4 of this international challenge we finished joint fourth, with a ranking score of 1.47 where the baseline is 1.00. Among systems without external resources we came joint second, with the best score for timing, PSDS1.[^results]

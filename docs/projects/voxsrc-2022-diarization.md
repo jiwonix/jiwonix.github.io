@@ -4,7 +4,7 @@ description: "Third place in speaker diarization at VoxSRC 2022, with an error r
 ---
 
 # VoxSRC 2022
-^ [GIST](../experience/index.md), 2022
+^ [GIST](../experience/gist.md), 2022
 ^ Co-author
 
 Speaker diarization means working out who spoke when. In the 2022 VoxCeleb Speaker Recognition Challenge (VoxSRC), our team, GIST-AiTeR, came third in Track 4, open speaker diarization, with a diarization error rate (DER) of 5.12% on the test set.[^paper]
