@@ -34,7 +34,7 @@ National Science and Technology Scholarship, full tuition, from the Ministry of 
 
 ## Teaching
 
-Teaching assistant in 2021 for two courses: Introduction to Basic Artificial Intelligence, and Introduction to Creative Design.
+Teaching assistant at Chungnam National University in 2021 for two courses: Introduction to Basic Artificial Intelligence, and Introduction to Creative Design.
 
 ## Languages
 
